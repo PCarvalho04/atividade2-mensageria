@@ -60,6 +60,17 @@ Os `.txt` são saídas reais das execuções de 01/12/2026. O horário no iníci
 | `evidencias/03-consumidor-A.txt` | PID 14588: 10 guias (pares) |
 | `evidencias/03-consumidor-B.txt` | PID 8696: 10 guias (ímpares) |
 
+Os prints (`print-*.png`) são de uma **segunda execução**, no mesmo dia às 18h31, por isso PIDs e divisão diferem dos `.txt`. As respostas citam a primeira execução (`.txt`). Os prints foram capturados pelo Claude Code, em janelas de terminal com os comandos rodando.
+
+| Arquivo | O que mostra |
+|---|---|
+| `evidencias/print-01-elasticmq.png` | ElasticMQ no ar e criação da fila |
+| `evidencias/print-02-fila-criada.png` | `create-queue` e `VisibilityTimeout` 15 |
+| `evidencias/print-03-produtor.png` | 21 mensagens enviadas |
+| `evidencias/print-04-um-consumidor-reentrega.png` | 20 guias e a inválida voltando (contador de 1 a 4); 009 saiu antes de 008 e 013 antes de 012 |
+| `evidencias/print-05-consumidor-A.png` | PID 17396: 10 guias e a inválida nas tentativas 1 e 3 |
+| `evidencias/print-06-consumidor-B.png` | PID 32196: 10 guias e a inválida nas tentativas 2 e 4 |
+
 ## Perguntas
 
 **1. Por que o consumidor só apaga a mensagem depois de processar? O que aconteceria se apagasse antes?**
@@ -85,5 +96,5 @@ Chamando direto (síncrono), o hospital sabe na hora se a guia foi emitida ou se
 ## Uso de IA
 
 - **Ferramentas:** Claude Code (Anthropic) e Gemini (Google).
-- **Finalidade:** leitura do enunciado, montagem dos scripts (baseados no código do PDF), diagnóstico do problema com `localhost`, execução dos testes com captura das saídas e redação deste README. Nas perguntas, a IA escreveu um rascunho inicial, explicou o contexto de cada uma e revisou as respostas que enviei; o texto acima é o que enviei. O Gemini foi usado para formatar as respostas, que são minhas.
+- **Finalidade:** leitura do enunciado, montagem dos scripts (baseados no código do PDF), diagnóstico do problema com `localhost`, execução dos testes com captura das saídas e dos prints e redação deste README. Nas perguntas, a IA escreveu um rascunho inicial, explicou o contexto de cada uma e revisou as respostas que enviei; o texto acima é o que enviei. O Gemini foi usado para formatar as respostas, que são minhas.
 - **Como validei:** os testes foram executados pelo Claude Code, e as saídas reais estão em `evidencias/`. Escrevi as respostas a partir dessas saídas e corrigi a 3, a 4 e a 5 depois dos apontamentos da revisão.
