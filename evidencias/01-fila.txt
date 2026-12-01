@@ -1,0 +1,15 @@
+12:14:18.990 [main] INFO  org.elasticmq.server.Main$ - Starting ElasticMQ server (1.7.1) ...
+12:14:19.343 [elasticmq-pekko.actor.default-dispatcher-5] INFO  o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+12:14:20.086 [elasticmq-pekko.actor.default-dispatcher-6] INFO  o.e.rest.sqs.TheSQSRestServerBuilder - Started SQS rest server, bind address 127.0.0.1:9324, visible server address http://127.0.0.1:9324
+12:14:20.136 [main] INFO  o.e.rest.sqs.TheSQSRestServerBuilder - Metrics MBean org.elasticmq:name=Queues successfully registered
+12:14:20.145 [main] INFO  org.elasticmq.server.Main$ - === ElasticMQ server (1.7.1) started in 1464 ms ===
+$ aws sqs create-queue --queue-name guias --attributes VisibilityTimeout=15 --endpoint-url http://127.0.0.1:9324
+{
+    "QueueUrl": "http://127.0.0.1:9324/000000000000/guias"
+}
+$ aws sqs get-queue-attributes --queue-url http://127.0.0.1:9324/000000000000/guias --attribute-names VisibilityTimeout --endpoint-url http://127.0.0.1:9324
+{
+    "Attributes": {
+        "VisibilityTimeout": "15"
+    }
+}

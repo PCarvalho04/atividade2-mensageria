@@ -1,0 +1,2 @@
+$ python produtor.py
+12:14:28 21 mensagens enviadas
